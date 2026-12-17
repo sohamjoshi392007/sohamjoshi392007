@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 360" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .header-bar { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .board-box { fill: #0d1117; stroke: #21262d; stroke-width: 2; rx: 8px; }
+      .arcade-text { font-family: 'Courier New', monospace; font-size: 15px; fill: #8b949e; font-weight: bold; }
+      .arcade-val { fill: #f0f6fc; }
+      .sub-text { font-family: -apple-system, sans-serif; font-size: 13px; fill: #8b949e; }
+      .sub-title { font-family: -apple-system, sans-serif; font-size: 15px; fill: #e6edf3; font-weight: 600; }
+      .float-text { font-family: 'Courier New', monospace; font-size: 13px; fill: #56d364; font-weight: bold; }
+      .commit-text { font-family: 'Courier New', monospace; font-size: 13px; fill: #7ee787; font-weight: bold; }
+      @keyframes InvaderMove {
+        0%, 100% { transform: translate(180px, 305px); }
+        25% { transform: translate(310px, 305px); }
+        50% { transform: translate(480px, 305px); }
+        75% { transform: translate(260px, 305px); }
+      }
+      .invader-group { animation: InvaderMove 8s ease-in-out infinite; }
+    </style>
+    <g id="space-invader">
+      <path d="M8,0 h4 v4 h-4 z M28,0 h4 v4 h-4 z M12,4 h4 v4 h-4 z M24,4 h4 v4 h-4 z M8,8 h24 v4 h-24 z M4,12 h8 v4 h-8 z M16,12 h8 v4 h-8 z M28,12 h8 v4 h-8 z M0,16 h40 v4 h-40 z M0,20 h4 v8 h-4 z M8,20 h24 v4 h-24 z M36,20 h4 v8 h-4 z M8,24 h4 v4 h-4 z M28,24 h4 v4 h-4 z M12,28 h8 v4 h-8 z M24,28 h8 v4 h-8 z" fill="#a371f7" />
+    </g>
+  </defs>
+  <rect width="850" height="360" rx="12" class="bg" />
+  <rect x="0" y="0" width="850" height="48" rx="10" class="header-bar" />
+  <text x="30" y="30" class="arcade-text">SCORE: <tspan class="arcade-val">520</tspan></text>
+  <text x="240" y="30" class="arcade-text">COMMITS: <tspan class="arcade-val">185</tspan></text>
+  <text x="470" y="30" class="arcade-text">LEVEL: <tspan class="arcade-val">GITHUB</tspan></text>
+  <use href="#space-invader" transform="translate(665, 13) scale(0.55)" />
+  <rect x="700" y="16" width="90" height="14" rx="3" fill="#0d1117" stroke="#8b949e" stroke-width="1.5" />
+  <rect x="703" y="19" width="65" height="8" rx="1.5" fill="#39d353" />
+  <text x="45" y="82" class="sub-title">Contribution activity</text>
+  <text x="805" y="82" text-anchor="end" class="sub-text">Contributions in the last year</text>
+  <rect x="110" y="89" width="630" height="206" class="board-box" />
+  <rect x="128" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="128" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="128" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="128" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="128" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="128" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="158" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="188" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="218" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="218" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="218" y="165" width="24" height="24" rx="4" fill="#39d353" />
+  <rect x="218" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="218" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="218" y="255" width="24" height="24" rx="4" fill="#26a641" />
+  <rect x="248" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="248" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="248" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="248" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="248" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="248" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="278" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="278" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="278" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="278" y="165" width="24" height="24" rx="4" fill="#39d353">
+    <animateTransform attributeName="transform" type="translate" values="0,0; -6,-12; 8,-22; 0,0" begin="0.6s" dur="2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="278" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="278" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="278" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="308" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="308" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="308" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="308" y="195" width="24" height="24" rx="4" fill="#006d32" />
+  <rect x="308" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="308" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="338" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="338" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="338" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="338" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="338" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="338" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="368" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="368" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="368" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="368" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="368" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="368" y="225" width="24" height="24" rx="4" fill="#39d353">
+    <animateTransform attributeName="transform" type="translate" values="0,0; -6,-12; 8,-22; 0,0" begin="2.4s" dur="2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="368" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="398" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="398" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="398" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="398" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="398" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="398" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="428" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="428" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="428" y="135" width="24" height="24" rx="4" fill="#39d353">
+    <animateTransform attributeName="transform" type="translate" values="0,0; -6,-12; 8,-22; 0,0" begin="6.0s" dur="2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="428" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="428" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="428" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="428" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="458" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="488" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="518" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="518" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="518" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="518" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="518" y="195" width="24" height="24" rx="4" fill="#39d353">
+    <animateTransform attributeName="transform" type="translate" values="0,0; -6,-12; 8,-22; 0,0" begin="4.2s" dur="2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="518" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="518" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="105" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="548" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="578" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="578" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="578" y="165" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="578" y="195" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="578" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="578" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="608" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="608" y="135" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="608" y="165" width="24" height="24" rx="4" fill="#26a641" />
+  <rect x="608" y="195" width="24" height="24" rx="4" fill="#39d353" />
+  <rect x="608" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="608" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="638" y="105" width="24" height="24" rx="4" fill="#26a641" />
+  <rect x="638" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="638" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="638" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="638" y="225" width="24" height="24" rx="4" fill="#0e4429" />
+  <rect x="638" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="668" y="255" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="105" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="135" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="165" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="195" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="225" width="24" height="24" rx="4" fill="#161b22" />
+  <rect x="698" y="255" width="24" height="24" rx="4" fill="#0e4429" />
+  <text x="278" y="105" class="commit-text">COMMIT!
+    <animate attributeName="y" values="145;90" dur="2s" begin="0.6s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.6s" repeatCount="indefinite" />
+  </text>
+  <text x="428" y="105" class="float-text">+1 contribution
+    <animate attributeName="y" values="140;90" dur="2.2s" begin="1.4s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="1.4s" repeatCount="indefinite" />
+  </text>
+  <g class="invader-group">
+    <rect x="6" y="-20" width="4" height="18" rx="2" fill="#58a6ff">
+      <animate attributeName="y" values="-10;-180" dur="0.7s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="30" y="-20" width="4" height="18" rx="2" fill="#39d353">
+      <animate attributeName="y" values="-10;-195" dur="0.7s" begin="0.35s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" begin="0.35s" repeatCount="indefinite" />
+    </rect>
+    <use href="#space-invader" x="0" y="0" />
+  </g>
+</svg>
