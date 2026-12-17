@@ -1,207 +1,114 @@
-import os
-import json
-import random
-import urllib.request
+import os, re, json, random, urllib.request
 
-GITHUB_USERNAME = os.environ.get("GITHUB_USERNAME", "sohamjoshi392007")
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+# Press Start 2P letter shapes, so no font has to load
+D = {'u': 1000, 'g': {'!': 'M250 375V1000H625V625H500V375ZM250 125V250H500V125Z', '+': 'M375 250V500H125V625H375V875H625V625H875V500H625V250Z', ',': 'M125 0V125H250V375H500V125H375V0Z', '0': 'M250 125V250H125V375H0V750H125V875H250V1000H625V875H750V750H875V375H750V250H625V125ZM375 250H625V750H500V875H250V375H375Z', '1': 'M125 125V250H375V750H250V875H375V1000H625V250H875V125Z', '2': 'M0 125V375H125V500H250V625H500V750H625V875H250V750H0V875H125V1000H750V875H875V625H750V500H625V375H375V250H875V125Z', '3': 'M125 125V250H0V375H250V250H625V500H250V625H375V750H500V875H125V1000H875V875H750V750H625V625H750V500H875V250H750V125Z', '4': 'M500 125V375H0V625H125V750H250V875H375V1000H750V500H875V375H750V125ZM250 500H500V750H375V625H250Z', '5': 'M125 125V250H0V375H250V250H625V625H0V1000H750V875H250V750H750V625H875V250H750V125Z', '6': 'M125 125V250H0V750H125V875H250V1000H750V875H375V750H250V625H750V500H875V250H750V125ZM250 250H625V500H250Z', '7': 'M250 125V500H375V625H500V750H625V875H250V750H0V1000H875V750H750V625H625V500H500V125Z', '8': 'M125 125V250H0V500H125V625H0V875H125V1000H625V875H750V625H625V500H875V250H750V125ZM375 625H625V875H250V750H375ZM125 250H625V375H375V500H125Z', '9': 'M125 125V250H500V375H625V500H125V625H0V875H125V1000H750V875H875V375H750V250H625V125ZM250 625H625V875H250Z', ':': 'M250 625V875H500V625ZM250 250V500H500V250Z', 'A': 'M0 125V750H125V875H250V1000H625V875H750V750H875V125H625V375H250V125ZM250 500H625V750H500V875H375V750H250Z', 'B': 'M0 125V1000H750V875H875V625H750V500H875V250H750V125ZM250 625H625V875H250ZM250 250H625V500H250Z', 'C': 'M250 125V250H125V375H0V750H125V875H250V1000H750V875H875V750H625V875H375V750H250V375H375V250H625V375H875V250H750V125Z', 'D': 'M0 125V1000H625V875H750V750H875V375H750V250H625V125ZM250 250H500V375H625V750H500V875H250Z', 'E': 'M0 125V1000H875V875H250V625H750V500H250V250H875V125Z', 'G': 'M250 125V250H125V375H0V750H125V875H250V1000H875V875H375V750H250V375H375V250H625V500H500V625H875V125Z', 'H': 'M0 125V1000H250V625H625V1000H875V125H625V500H250V125Z', 'I': 'M125 125V250H375V875H125V1000H875V875H625V250H875V125Z', 'L': 'M125 125V1000H375V250H875V125Z', 'M': 'M0 125V1000H250V875H375V750H500V875H625V1000H875V125H625V625H500V375H375V625H250V125Z', 'N': 'M0 125V1000H250V875H375V750H500V625H625V1000H875V125H625V375H500V500H375V625H250V125Z', 'O': 'M125 125V250H0V875H125V1000H750V875H875V250H750V125ZM250 250H625V875H250Z', 'R': 'M0 125V1000H750V875H875V500H625V375H750V250H875V125H500V250H375V375H250V125ZM250 500H500V625H625V875H250Z', 'S': 'M125 125V250H0V375H250V250H625V500H125V625H0V875H125V1000H750V875H875V750H625V875H250V625H750V500H875V250H750V125Z', 'T': 'M375 125V875H125V1000H875V875H625V125Z', 'U': 'M125 125V250H0V1000H250V250H625V1000H875V250H750V125Z', 'V': 'M375 125V250H250V375H125V500H0V1000H250V625H375V500H500V625H625V1000H875V500H750V375H625V250H500V125Z', 'Y': 'M375 125V500H250V625H125V1000H375V625H625V1000H875V625H750V500H625V125Z', 'a': 'M125 125V250H0V375H125V500H625V625H125V750H750V625H875V125ZM250 250H625V375H250Z', 'b': 'M125 125V250H0V1000H250V750H750V625H875V250H750V125ZM250 250H625V625H250Z', 'c': 'M125 125V250H0V625H125V750H875V625H250V250H875V125Z', 'e': 'M125 125V250H0V625H125V750H750V625H875V375H250V250H750V125ZM250 500H625V625H250Z', 'h': 'M0 125V1000H250V750H750V625H875V125H625V625H250V125Z', 'i': 'M375 875V1000H625V875ZM125 125V250H375V625H250V750H625V250H875V125Z', 'l': 'M125 125V250H375V875H250V1000H625V250H875V125Z', 'n': 'M0 125V750H750V625H875V125H625V625H250V125Z', 'o': 'M125 125V250H0V625H125V750H750V625H875V250H750V125ZM250 250H625V625H250Z', 'r': 'M375 625H500V500H375V125H125V750H375ZM875 750V625H500V750Z', 's': 'M0 125V250H625V375H125V500H0V625H125V750H750V625H250V500H750V375H875V250H750V125Z', 't': 'M375 125V625H125V750H375V1000H625V750H875V625H625V125Z', 'u': 'M125 125V250H0V750H250V250H625V750H875V125Z', 'v': 'M375 125V250H250V375H125V750H375V375H625V750H875V375H750V250H625V125Z', 'y': 'M125 0V125H625V250H125V375H0V750H250V375H625V750H875V125H750V0Z'}}
+def defs():
+    return '<defs>' + ''.join(f'<path id="u{ord(c)}" d="{d}"/>' for c, d in D['g'].items()) + '</defs>'
+def pt(x, y, s, size, fill, anchor=0, inner=''):
+    x -= anchor * len(s) * size
+    u = D['u']
+    uses = ''.join(f'<use href="#u{ord(c)}" x="{i * u}"/>' for i, c in enumerate(s) if c in D['g'])
+    return f'<g fill="{fill}">{inner}<g transform="translate({x} {y}) scale({size / u} {-size / u})">{uses}</g></g>'
 
-def fetch_github_contributions(username, token):
-    """Fetches real yearly contribution count & daily levels via GitHub GraphQL API."""
-    if not token:
-        return 172, [random.choices([0, 1, 2, 3, 4], weights=[20, 25, 25, 20, 10])[0] for _ in range(120)]
+USER = os.getenv('GITHUB_USERNAME', 'sohamjoshi392007')
 
-    query = """
-    query($userName:String!) {
-      user(login: $userName){
-        contributionsCollection {
-          contributionCalendar {
-            totalContributions
-            weeks {
-              contributionDays {
-                contributionCount
-                contributionLevel
-              }
-            }
-          }
-        }
-      }
-    }
-    """
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": query, "variables": {"userName": username}}).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "GitHub-Contribution-Shooter"
-        }
-    )
-    with urllib.request.urlopen(req) as response:
-        res = json.loads(response.read().decode("utf-8"))
+def fetch():
+    token = os.getenv('GITHUB_TOKEN')
+    if token:
+        q = 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount contributionLevel weekday}}}}}}'
+        req = urllib.request.Request('https://api.github.com/graphql', json.dumps({'query': q, 'variables': {'u': USER}}).encode(), {'Authorization': 'bearer ' + token})
+        cal = json.load(urllib.request.urlopen(req))['data']['user']['contributionsCollection']['contributionCalendar']
+        lv = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
+        return [(w, d['weekday'], d['contributionCount'], lv.index(d['contributionLevel'])) for w, wk in enumerate(cal['weeks']) for d in wk['contributionDays']]
+    h = urllib.request.urlopen(f'https://github.com/users/{USER}/contributions').read().decode()
+    counts = {i: 0 if n == 'No' else int(n.replace(',', '')) for i, n in re.findall(r'for="(contribution-day-component-\d+-\d+)"[^>]*>\s*([\d,]+|No) contribution', h)}
+    cells = []
+    for tag in re.findall(r'<td[^>]*data-date=[^>]*>', h):
+        cid = re.search(r'id="(contribution-day-component-(\d+)-(\d+))"', tag)
+        cells.append((int(cid[3]), int(cid[2]), counts.get(cid[1], 0), int(re.search(r'data-level="(\d)"', tag)[1])))
+    return cells
 
-    cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    total = cal["totalContributions"]
-    level_map = {
-        "NONE": 0,
-        "FIRST_QUARTILE": 1,
-        "SECOND_QUARTILE": 2,
-        "THIRD_QUARTILE": 3,
-        "FOURTH_QUARTILE": 4
-    }
-    days = [
-        level_map.get(day["contributionLevel"], 0)
-        for week in cal["weeks"]
-        for day in week["contributionDays"]
-    ]
-    return total, days[-120:]
+cells = fetch()
+total = sum(c[2] for c in cells)
+COL = ['#1f262e', '#0e4429', '#006d32', '#26a641', '#39d353']
+pos = lambda w, d: (26 + w * 22, 112 + d * 22)
+best = {}
+for c in cells:
+    if c[2] and (c[0] not in best or c[2] > best[c[0]][2]):
+        best[c[0]] = c
+targets = list(best.values())
+random.seed(total)
+random.shuffle(targets)
+targets = targets[:30]
+STEP = .8
+T = max(len(targets) * STEP + 3, 8)
+k = lambda t: f'{t / T:.4f}'
 
+def anim(attr, vals, times, mode='linear'):
+    return f'<animate attributeName="{attr}" values="{";".join(map(str, vals))}" keyTimes="{";".join(times)}" calcMode="{mode}" dur="{T:.1f}s" repeatCount="indefinite"/>'
 
-def build_svg(total_contributions, cell_levels, output_file="github-contribution-shooter.svg"):
-    width, height = 850, 360
-    cols, rows = 20, 6
-    cell_size, cell_gap = 24, 6
-    grid_w = cols * (cell_size + cell_gap) - cell_gap
-    grid_h = rows * (cell_size + cell_gap) - cell_gap
-    start_x = (width - grid_w) // 2
-    start_y = 105
-    colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+def move(kind, vals, times):
+    return f'<animateTransform attributeName="transform" type="{kind}" values="{";".join(vals)}" keyTimes="{";".join(times)}" dur="{T:.1f}s" repeatCount="indefinite"/>'
 
-    # CASE 1: 0 CONTRIBUTIONS MODE
-    if total_contributions == 0:
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%">
-  <defs>
-    <style>
-      .bg {{ fill: #0d1117; }}
-      .header-bar {{ fill: #161b22; stroke: #30363d; stroke-width: 1.5; }}
-      .board-box {{ fill: #0d1117; stroke: #21262d; stroke-width: 2; rx: 8px; }}
-      .arcade-text {{ font-family: 'Courier New', monospace; font-size: 15px; fill: #8b949e; font-weight: bold; }}
-      .arcade-zero {{ fill: #f85149; }}
-      .sub-text {{ font-family: -apple-system, sans-serif; font-size: 13px; fill: #8b949e; }}
-      .sub-title {{ font-family: -apple-system, sans-serif; font-size: 15px; fill: #e6edf3; font-weight: 600; }}
-      .banner-text {{ font-family: 'Courier New', monospace; font-size: 18px; fill: #f0f6fc; font-weight: bold; }}
-      .coin-text {{ font-family: 'Courier New', monospace; font-size: 13px; fill: #e3b341; font-weight: bold; }}
-      @keyframes Blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.15; }} }}
-      .blink {{ animation: Blink 1.4s infinite; }}
-    </style>
-    <g id="space-invader-idle">
-      <path d="M8,0 h4 v4 h-4 z M28,0 h4 v4 h-4 z M12,4 h4 v4 h-4 z M24,4 h4 v4 h-4 z M8,8 h24 v4 h-24 z M4,12 h8 v4 h-8 z M16,12 h8 v4 h-8 z M28,12 h8 v4 h-8 z M0,16 h40 v4 h-40 z M0,20 h4 v8 h-4 z M8,20 h24 v4 h-24 z M36,20 h4 v8 h-4 z M8,24 h4 v4 h-4 z M28,24 h4 v4 h-4 z M12,28 h8 v4 h-8 z M24,28 h8 v4 h-8 z" fill="#6e40c9" opacity="0.75" />
-    </g>
-  </defs>
-  <rect width="{width}" height="{height}" rx="12" class="bg" />
-  <rect x="0" y="0" width="{width}" height="48" rx="10" class="header-bar" />
-  <text x="30" y="30" class="arcade-text">SCORE: <tspan class="arcade-zero">0,000</tspan></text>
-  <text x="240" y="30" class="arcade-text">COMMITS: <tspan class="arcade-zero">0</tspan></text>
-  <text x="455" y="30" class="arcade-text">LEVEL: <tspan class="arcade-zero">IDLE</tspan></text>
-  <use href="#space-invader-idle" transform="translate(650, 13) scale(0.55)" />
-  <rect x="690" y="16" width="90" height="14" rx="3" fill="#0d1117" stroke="#f85149" stroke-width="1.5" />
-  <rect x="693" y="19" width="8" height="8" rx="1.5" fill="#f85149" class="blink" />
-  <text x="45" y="82" class="sub-title">Contribution activity</text>
-  <text x="{width - 45}" y="82" text-anchor="end" class="sub-text">0 contributions in the last year</text>
-  <rect x="{start_x - 18}" y="{start_y - 16}" width="{grid_w + 36}" height="{grid_h + 32}" class="board-box" />'''
+def show(a, b):
+    if a <= 0:
+        return anim('opacity', [1, 0], ['0', k(b)], 'discrete')
+    return anim('opacity', [0, 1, 0], ['0', k(a), k(b)], 'discrete')
 
-        for c in range(cols):
-            for r in range(rows):
-                x = start_x + c * (cell_size + cell_gap)
-                y = start_y + r * (cell_size + cell_gap)
-                svg += f'\n  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="4" fill="#161b22" stroke="#21262d" stroke-width="1" />'
+def text(x, y, s, size=20, fill='#fff', extra='', inner=''):
+    anchor = .5 if 'middle' in extra else 1 if '"end"' in extra else 0
+    out = pt(x, y, s, size, fill, anchor, inner)
+    return f'<g opacity="0">{inner}{pt(x, y, s, size, fill, anchor)}</g>' if 'opacity="0"' in extra else out
 
-        svg += f'''
-  <rect x="{width//2 - 210}" y="{start_y + 35}" width="420" height="95" rx="8" fill="#0d1117" fill-opacity="0.88" stroke="#30363d" stroke-width="2" />
-  <text x="{width//2}" y="{start_y + 72}" text-anchor="middle" class="banner-text">NO CONTRIBUTIONS YET!</text>
-  <text x="{width//2}" y="{start_y + 105}" text-anchor="middle" class="coin-text blink">INSERT 1st COMMIT TO START</text>
-  <g transform="translate({width//2 - 20}, 305)">
-    <text x="44" y="-5" class="arcade-text">Zzz...
-      <animate attributeName="y" values="-4;-28;-42" dur="2.5s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite" />
-    </text>
-    <use href="#space-invader-idle" x="0" y="0" />
-  </g>
-</svg>'''
+hits = {}
+ship = ['600 0']
+st = ['0']
+fx = ''
+score = 0
+marks = [(0, 0)]
+for i, (w, d, n, level) in enumerate(targets):
+    t = i * STEP
+    x, y = pos(w, d)
+    cx, cy = x + 9, y + 9
+    fire, hit = t + .45, t + .65
+    ship += [f'{cx} 0', f'{cx} 0']
+    st += [k(fire), k(t + STEP)]
+    hits[(w, d)] = hit
+    col = ['#56d4ff', '#6dff8f'][i % 2]
+    fx += f'<rect x="{cx - 3}" width="6" height="24" rx="3" fill="{col}" opacity="0">{show(fire, hit)}{anim("y", [310, 310, cy, cy], ["0", k(fire), k(hit), "1"])}</rect>'
+    parts = ''.join(f'<rect x="{dx - 3}" y="{dy - 3}" width="6" height="6" fill="#8dffa5"/>' for dx, dy in [(14, 0), (-14, 0), (0, 14), (0, -14), (10, 10), (-10, 10), (10, -10), (-10, -10)])
+    fx += f'<g transform="translate({cx} {cy})"><g opacity="0">{show(hit, hit + .4)}<g>{move("scale", [".3", ".3", "2", "2"], ["0", k(hit), k(hit + .4), "1"])}{parts}</g></g></g>'
+    fx += text(cx, cy - 16, 'COMMIT!' if i % 3 == 0 else f'+{n}', 11, '#8dffa5', 'text-anchor="middle" opacity="0"', show(hit, hit + .7))
+    score += n * 100
+    marks.append((hit, score))
+ship.append(ship[-1] if targets else '600 0')
+st.append('1')
 
-    # CASE 2: ACTIVE CONTRIBUTIONS MODE (> 0)
-    else:
-        score = total_contributions * 2 + 150
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%">
-  <defs>
-    <style>
-      .bg {{ fill: #0d1117; }}
-      .header-bar {{ fill: #161b22; stroke: #30363d; stroke-width: 1.5; }}
-      .board-box {{ fill: #0d1117; stroke: #21262d; stroke-width: 2; rx: 8px; }}
-      .arcade-text {{ font-family: 'Courier New', monospace; font-size: 15px; fill: #8b949e; font-weight: bold; }}
-      .arcade-val {{ fill: #f0f6fc; }}
-      .sub-text {{ font-family: -apple-system, sans-serif; font-size: 13px; fill: #8b949e; }}
-      .sub-title {{ font-family: -apple-system, sans-serif; font-size: 15px; fill: #e6edf3; font-weight: 600; }}
-      .float-text {{ font-family: 'Courier New', monospace; font-size: 13px; fill: #56d364; font-weight: bold; }}
-      .commit-text {{ font-family: 'Courier New', monospace; font-size: 13px; fill: #7ee787; font-weight: bold; }}
-      @keyframes InvaderMove {{
-        0%, 100% {{ transform: translate(180px, 305px); }}
-        25% {{ transform: translate(310px, 305px); }}
-        50% {{ transform: translate(480px, 305px); }}
-        75% {{ transform: translate(260px, 305px); }}
-      }}
-      .invader-group {{ animation: InvaderMove 8s ease-in-out infinite; }}
-    </style>
-    <g id="space-invader">
-      <path d="M8,0 h4 v4 h-4 z M28,0 h4 v4 h-4 z M12,4 h4 v4 h-4 z M24,4 h4 v4 h-4 z M8,8 h24 v4 h-24 z M4,12 h8 v4 h-8 z M16,12 h8 v4 h-8 z M28,12 h8 v4 h-8 z M0,16 h40 v4 h-40 z M0,20 h4 v8 h-4 z M8,20 h24 v4 h-24 z M36,20 h4 v8 h-4 z M8,24 h4 v4 h-4 z M28,24 h4 v4 h-4 z M12,28 h8 v4 h-8 z M24,28 h8 v4 h-8 z" fill="#a371f7" />
-    </g>
-  </defs>
-  <rect width="{width}" height="{height}" rx="12" class="bg" />
-  <rect x="0" y="0" width="{width}" height="48" rx="10" class="header-bar" />
-  <text x="30" y="30" class="arcade-text">SCORE: <tspan class="arcade-val">{score:,}</tspan></text>
-  <text x="240" y="30" class="arcade-text">COMMITS: <tspan class="arcade-val">{total_contributions:,}</tspan></text>
-  <text x="470" y="30" class="arcade-text">LEVEL: <tspan class="arcade-val">GITHUB</tspan></text>
-  <use href="#space-invader" transform="translate(665, 13) scale(0.55)" />
-  <rect x="700" y="16" width="90" height="14" rx="3" fill="#0d1117" stroke="#8b949e" stroke-width="1.5" />
-  <rect x="703" y="19" width="65" height="8" rx="1.5" fill="#39d353" />
-  <text x="45" y="82" class="sub-title">Contribution activity</text>
-  <text x="{width - 45}" y="82" text-anchor="end" class="sub-text">Contributions in the last year</text>
-  <rect x="{start_x - 18}" y="{start_y - 16}" width="{grid_w + 36}" height="{grid_h + 32}" class="board-box" />'''
+grid = ''
+for w, d, n, level in cells:
+    x, y = pos(w, d)
+    a = anim('fill', [COL[level], COL[0], COL[level]], ['0', k(hits[(w, d)]), k(T - 1)], 'discrete') if (w, d) in hits else ''
+    grid += f'<rect x="{x}" y="{y}" width="18" height="18" rx="4" fill="{COL[level]}">{a}</rect>'
 
-        hit_targets = {(5, 2): "0.6s", (8, 4): "2.4s", (13, 3): "4.2s", (10, 1): "6.0s"}
-        idx = 0
-        for c in range(cols):
-            for r in range(rows):
-                x = start_x + c * (cell_size + cell_gap)
-                y = start_y + r * (cell_size + cell_gap)
-                lvl = cell_levels[idx % len(cell_levels)]
-                idx += 1
-                if (c, r) in hit_targets:
-                    delay = hit_targets[(c, r)]
-                    svg += f'''
-  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="4" fill="#161b22" />
-  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="4" fill="#39d353">
-    <animateTransform attributeName="transform" type="translate" values="0,0; -6,-12; 8,-22; 0,0" begin="{delay}" dur="2s" repeatCount="indefinite" />
-  </rect>'''
-                else:
-                    svg += f'\n  <rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="4" fill="{colors[lvl]}" />'
+board = ''
+for i, (a, v) in enumerate(marks):
+    b = marks[i + 1][0] if i + 1 < len(marks) else T
+    board += text(128, 36, f'{v:,}', 16, extra='' if i == 0 else 'opacity="0"', inner=show(a, b) if len(marks) > 1 else '')
 
-        svg += f'''
-  <text x="{start_x + 5*(cell_size+cell_gap)}" y="{start_y}" class="commit-text">COMMIT!
-    <animate attributeName="y" values="{start_y + 40};{start_y - 15}" dur="2s" begin="0.6s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.6s" repeatCount="indefinite" />
-  </text>
-  <text x="{start_x + 10*(cell_size+cell_gap)}" y="{start_y}" class="float-text">+1 contribution
-    <animate attributeName="y" values="{start_y + 35};{start_y - 15}" dur="2.2s" begin="1.4s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="1.4s" repeatCount="indefinite" />
-  </text>
-  <g class="invader-group">
-    <rect x="6" y="-20" width="4" height="18" rx="2" fill="#58a6ff">
-      <animate attributeName="y" values="-10;-180" dur="0.7s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="indefinite" />
-    </rect>
-    <rect x="30" y="-20" width="4" height="18" rx="2" fill="#39d353">
-      <animate attributeName="y" values="-10;-195" dur="0.7s" begin="0.35s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="1;0" dur="0.7s" begin="0.35s" repeatCount="indefinite" />
-    </rect>
-    <use href="#space-invader" x="0" y="0" />
-  </g>
-</svg>'''
+# original pixel spaceship
+px = ['....X....', '...XXX...', '...XOX...', '..XXXXX..', 'X.XXXXX.X', 'XXXXXXXXX', 'XX.X.X.XX', '...F.F...']
+craft = ''.join(f'<rect x="{c * 7 - 31}" y="{r * 7 + 312}" width="7" height="7" fill="{dict(X="#a371f7", O="#fff", F="#ffb347")[ch]}"/>' for r, row in enumerate(px) for c, ch in enumerate(row) if ch != '.')
 
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write(svg)
-
-
-if __name__ == "__main__":
-    total, levels = fetch_github_contributions(GITHUB_USERNAME, GITHUB_TOKEN)
-    build_svg(total, levels, "github-contribution-shooter.svg")
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390"><rect width="1200" height="390" rx="14" fill="#0d1117"/>{defs()}<path d="M0 56H1200" stroke="#30363d" stroke-width="2"/>'
+svg += text(24, 36, 'SCORE:', 16, '#8b949e') + board + text(400, 36, 'CONTRIBUTIONS:', 16, '#8b949e') + text(636, 36, f'{total:,}', 16) + text(900, 36, 'LEVEL:', 16, '#8b949e') + text(1004, 36, 'GITHUB' if targets else 'IDLE', 16)
+svg += '<rect x="1130" y="20" width="52" height="18" fill="none" stroke="#8b949e" stroke-width="2"/><rect x="1133" y="23" width="34" height="12" fill="#3fb950"/>'
+svg += text(26, 88, 'Contribution activity', 14) + text(1174, 88, 'Contributions in the last year', 11, '#8b949e', 'text-anchor="end"')
+svg += '<rect x="14" y="100" width="1172" height="176" rx="10" fill="none" stroke="#30363d" stroke-width="2"/>' + grid + fx
+if targets:
+    svg += text(600, 196, 'STAGE CLEAR!', 26, '#FFD84D', 'text-anchor="middle" opacity="0"', show(T - 2.2, T - 1))
+else:
+    svg += '<rect x="300" y="142" width="600" height="92" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="2"/>' + text(600, 180, 'NO CONTRIBUTIONS YET!', 20, '#fff', 'text-anchor="middle"')
+    svg += '<g><animate attributeName="opacity" values="1;0" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>' + text(600, 214, 'INSERT 1st COMMIT TO START', 13, '#e3b341', 'text-anchor="middle"') + '</g>'
+svg += f'<g transform="translate(600 0)">{move("translate", ship, st) if targets else ""}{craft}</g></svg>'
+open('github-contribution-shooter.svg', 'w').write(svg)
+print('cells', len(cells), 'total', total, 'targets', len(targets))
